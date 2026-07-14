@@ -34,7 +34,12 @@ export async function POST(req: Request) {
     });
 
   } catch (error: any) {
-    return NextResponse.json({ reply: "❌ AI gagal membaca format pencatatan Anda." }, { status: 500 });
+    console.error("Detail Eror Webhook:", error);
+    
+    // Tetap kirim balasan ke WA agar Anda tahu sistemnya hidup tapi sedang eror
+    return NextResponse.json({ 
+      reply: `❌ *Gagal Mencatat*\n\nTerjadi kesalahan teknis pada sistem AI atau database cloud Anda. Sila cek log Vercel.` 
+    });
   } finally {
     await client.end();
   }
